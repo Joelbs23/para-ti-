@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Mi Bendición ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 🌅 FONDO DE ATAREDER CON NUBES */
+        body {
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+            background-size: 400% 400%;
+            animation: fondoAnimado 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        @keyframes fondoAnimado {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .titulo {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        /* ✨ Animación de los elementos */
+        .elemento {
+            position: absolute;
+            pointer-events: none;
+            animation: flotar 6s linear forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-150px) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        #letra-cancion {
+            min-height: 120px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center text-white relative">
+
+    <div class="text-center z-10 p-8 bg-black/20 rounded-2xl backdrop-blur-sm shadow-2xl">
+        <h1 class="titulo text-7xl md:text-9xl text-yellow-100 mb-6">❤️ Mi Bendición ❤️</h1>
+        <p class="text-xl text-white/80 mb-4">Juan Luis Guerra</p>
+        <p id="letra-cancion" class="text-3xl md:text-5xl font-light leading-relaxed"></p>
+    </div>
+
+    <audio id="musica" autoplay loop style="display:none;">
+        <source src="mi_bendicion.mp3" type="audio/mpeg">
+    
+
+    <script>
+        // 🎼 LETRA COMPLETA
+        const letraCompleta = `Dicen que las flores no dejaban de cantar
+Tu nombre, tu nombre cariño
+Que las olas de los mares te hicieron un chal
+De espuma, de nubes y lirios
+
+Y la luna no se convenció
+Y bajó a mirarte el corazón
+Y al mirarte dijo que no había visto un sol
+Radiante, más bello que mi bendición
+
+Tenerte, besarte
+Andar de la mano contigo
+Mi cielo, mirarte
+Decirte un "te quiero" al oído
+Yo te lo digo, ¡qué bendición!
+
+Dicen que las palmas aplaudían al oír
+Tus pasos, tus pasos cariño
+Que los ríos salen de su cauce al contemplar
+Tus ojos, tus ojos divinos
+
+Y un lucero no se convenció
+Y bajó a mirarte el corazón
+Y al mirarte dijo que no había visto luna llena
+Más bella que mi bendición
+
+Tenerte, besarte
+Andar de la mano contigo
+Mi cielo, mirarte
+Decirte un "te quiero" al oído
+Yo te lo digo, ¡qué bendición!`;
+
+        let indiceLetra = 0;
+        const elementoTexto = document.getElementById('letra-cancion');
+
+        // 🌸❤️🌙✨ ELEMENTOS QUE SALDRÁN SEGÚN LA LETRA
+        function crearElemento(tipo) {
+            const elem = document.createElement("div");
+            elem.classList.add("elemento");
+            
+            if(tipo === 'flor') elem.innerHTML = "🌸";
+            else if(tipo === 'mar') elem.innerHTML = "🌊";
+            else if(tipo === 'nube') elem.innerHTML = "☁️";
+            else if(tipo === 'luna') elem.innerHTML = "🌙";
+            else if(tipo === 'sol') elem.innerHTML = "☀️";
+            else if(tipo === 'corazon') elem.innerHTML = "❤️";
+            else if(tipo === 'estrella') elem.innerHTML = "✨";
+            else elem.innerHTML = "💘";
+
+            elem.style.left = Math.random() * 100 + "vw";
+            elem.style.fontSize = Math.random() * 30 + 20 + "px";
+            document.body.appendChild(elem);
+
+            setTimeout(() => { elem.remove(); }, 6000);
+        }
+
+        // ✍️ ESCRIBIR LETRA Y DETECTAR PALABRAS CLAVE
+        function escribirLetra() {
+            if (indiceLetra < letraCompleta.length) {
+                const caracter = letraCompleta.charAt(indiceLetra);
+                elementoTexto.innerHTML += caracter;
+
+                // 🪄 MAGIA: Detectar palabras y lanzar animaciones
+                const fraseActual = letraCompleta.substring(0, indiceLetra + 1);
+                
+                if (fraseActual.endsWith("flores")) crearElemento('flor');
+                if (fraseActual.endsWith("mares") || fraseActual.endsWith("olas")) crearElemento('mar');
+                if (fraseActual.endsWith("nubes")) crearElemento('nube');
+                if (fraseActual.endsWith("luna")) crearElemento('luna');
+                if (fraseActual.endsWith("sol")) crearElemento('sol');
+                if (fraseActual.endsWith("corazón")) crearElemento('corazon');
+                if (fraseActual.endsWith("te quiero")) crearElemento('corazon');
+                if (fraseActual.endsWith("bendición")) {
+                    crearElemento('estrella');
+                    crearElemento('corazon');
+                    crearElemento('flor');
+                }
+
+                indiceLetra++;
+                setTimeout(escribirLetra, 130);
+            } else {
+                setTimeout(() => {
+                    elementoTexto.innerHTML = "";
+                    indiceLetra = 0;
+                    escribirLetra();
+                }, 2000);
+            }
+        }
+
+        window.onload = () => {
+            document.getElementById('musica').play().catch(e => console.log("Click para sonar"));
+            escribirLetra();
+            // Nubes flotando siempre
+            setInterval(() => crearElemento('nube'), 3000);
+        };
+    </script>
+
+</body>
+</html>
